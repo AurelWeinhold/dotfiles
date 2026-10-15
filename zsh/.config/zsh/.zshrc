@@ -128,6 +128,7 @@ alias recoll="recoll -c $XDG_CONFIG_HOME/recoll"
 alias recollindex="recollindex -c $XDG_CONFIG_HOME/recoll"
 
 # git
+alias gg="git status"
 alias gst="git status"
 alias gc="git commit"
 alias gps="git push"
