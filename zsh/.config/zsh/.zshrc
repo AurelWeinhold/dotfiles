@@ -136,6 +136,7 @@ alias gpl="git pull"
 alias ga="git add"
 alias gap="git add -p"
 alias gd="git diff"
+alias gds="git diff --staged"
 alias gl="git log"
 
 # make
