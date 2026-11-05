@@ -43,9 +43,28 @@ zstyle ':completion:*' verbose true
 zstyle ':completion:*' rehash true
 zstyle :compinstall filename "$ZDOTDIR/.zshrc"
 
+if (( $+commands[fzf] )) &&
+	[[ -r $ZDOTDIR/plugins/fzf-tab/fzf-tab.plugin.zsh ]]; then
+	# fzf-tab configuration
+	zstyle ':completion:*:git-checkout:*' sort false
+	zstyle ':completion:*:git-switch:*' sort false
+	zstyle ':completion:*' menu no
+	zstyle ':completion:*:descriptions' format '[%d]'
+	# set list-colors to enable filename colorizing
+	zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+	# switch group using `<` and `>`
+	zstyle ':fzf-tab:*' switch-group '<' '>'
+fi
+
 autoload -Uz compinit
 compinit
 # End of lines added by compinstall
+
+# fzf-tab needs to be configured after compinit
+if (( $+commands[fzf] )) &&
+	[[ -r $ZDOTDIR/plugins/fzf-tab/fzf-tab.plugin.zsh ]]; then
+	source $ZDOTDIR/plugins/fzf-tab/fzf-tab.plugin.zsh
+fi
 
 # show dotfiles in completion list
 _comp_options+=(globdots)
